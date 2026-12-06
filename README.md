@@ -9,7 +9,7 @@
   <br />
 
 <div align="center">
-  <img src="app/icon.svg" width="120" height="120" alt="Wynncraft Logo" />
+  <img src="readme-assets/readme-logo.png" width="120" height="120" alt="Wynncraft Logo" />
   <br />
   <br />
 
@@ -64,7 +64,7 @@ This is the most fundamental module of the project, showing player statistics, p
 <details>
   <summary>📸 Screenshots</summary>
   <br />
-  <img src="md/20260415095527746.jpg" width="300" /> <img src="md/20260415095527814.jpg" width="300" />
+  <img src="readme-assets/gallery/01.jpg" width="300" /> <img src="readme-assets/gallery/02.jpg" width="300" />
 </details>
 
 ### 🛡️ Guild Module (`app/guilds/`)
@@ -79,10 +79,10 @@ High-interaction guild research sections that bring the massive guild system on 
 <details>
   <summary>📸 Screenshots</summary>
   <br />
-  <img src="md/20260415095528005.jpg" width="300" /> <img src="md/20260415095527881.jpg" width="300" />
+  <img src="readme-assets/gallery/03.jpg" width="300" /> <img src="readme-assets/gallery/04.jpg" width="300" />
   <br />
   <br />
-  <img src="md/20260415095527939.jpg" width="300" />
+  <img src="readme-assets/gallery/05.jpg" width="300" />
 </details>
 
 ### ⚔️ Class and Ability System (`app/classes/`)
@@ -95,7 +95,7 @@ Examines Wynncraft's complex character class templates.
 <details>
   <summary>📸 Screenshots</summary>
   <br />
-  <img src="md/20260415095528122.jpg" width="300" /> <img src="md/20260415095528066.jpg" width="300" />
+  <img src="readme-assets/gallery/06.jpg" width="300" /> <img src="readme-assets/gallery/07.jpg" width="300" />
 </details>
 
 ### 🏆 Leaderboards (`app/leaderboards/`)
@@ -106,7 +106,7 @@ Examines Wynncraft's complex character class templates.
 <details>
   <summary>📸 Screenshots</summary>
   <br />
-  <img src="md/20260415095528204.jpg" width="300" /> <img src="md/20260415095528264.jpg" width="300" />
+  <img src="readme-assets/gallery/08.jpg" width="300" /> <img src="readme-assets/gallery/09.jpg" width="300" />
 </details>
 
 ### 📰 News (`app/news/`)
@@ -116,7 +116,7 @@ Examines Wynncraft's complex character class templates.
 <details>
   <summary>📸 Screenshots</summary>
   <br />
-  <img src="md/20260415095528343.jpg" width="300" />
+  <img src="readme-assets/gallery/10.jpg" width="300" />
 </details>
 
 ## <a id="tech"></a> 🛠️ Tech

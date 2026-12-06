@@ -9,7 +9,7 @@
   <br />
 
 <div align="center">
-  <img src="app/icon.svg" width="120" height="120" alt="Wynncraft Logo" />
+  <img src="readme-assets/readme-logo.png" width="120" height="120" alt="Wynncraft Logo" />
   <br />
   <br />
 
@@ -64,7 +64,7 @@ Oyuncu istatistiklerini, gelişimini ve ekipmanlarını gösteren, projenin en t
 <details>
   <summary>📸 Ekran Görüntüleri</summary>
   <br />
-  <img src="md/20260415095527746.jpg" width="300" /> <img src="md/20260415095527814.jpg" width="300" />
+  <img src="readme-assets/gallery/01.jpg" width="300" /> <img src="readme-assets/gallery/02.jpg" width="300" />
 </details>
 
 ### 🛡️ Guild Modülü (`app/guilds/`)
@@ -79,10 +79,10 @@ Sunucudaki devasa guild sistemini ekranlara taşıyan, yüksek etkileşimli guil
 <details>
   <summary>📸 Ekran Görüntüleri</summary>
   <br />
-  <img src="md/20260415095528005.jpg" width="300" /> <img src="md/20260415095527881.jpg" width="300" />
+  <img src="readme-assets/gallery/03.jpg" width="300" /> <img src="readme-assets/gallery/04.jpg" width="300" />
   <br />
   <br />
-  <img src="md/20260415095527939.jpg" width="300" />
+  <img src="readme-assets/gallery/05.jpg" width="300" />
 </details>
 
 ### ⚔️ Sınıf ve Yetenek Sistemi (`app/classes/`)
@@ -95,7 +95,7 @@ Wynncraft'ın karmaşık karakter sınıf şablonlarını inceler.
 <details>
   <summary>📸 Ekran Görüntüleri</summary>
   <br />
-  <img src="md/20260415095528122.jpg" width="300" /> <img src="md/20260415095528066.jpg" width="300" />
+  <img src="readme-assets/gallery/06.jpg" width="300" /> <img src="readme-assets/gallery/07.jpg" width="300" />
 </details>
 
 ### 🏆 Liderlik Tabloları (`app/leaderboards/`)
@@ -106,7 +106,7 @@ Wynncraft'ın karmaşık karakter sınıf şablonlarını inceler.
 <details>
   <summary>📸 Ekran Görüntüleri</summary>
   <br />
-  <img src="md/20260415095528204.jpg" width="300" /> <img src="md/20260415095528264.jpg" width="300" />
+  <img src="readme-assets/gallery/08.jpg" width="300" /> <img src="readme-assets/gallery/09.jpg" width="300" />
 </details>
 
 ### 📰 Haberler (`app/news/`)
@@ -116,7 +116,7 @@ Wynncraft'ın karmaşık karakter sınıf şablonlarını inceler.
 <details>
   <summary>📸 Ekran Görüntüleri</summary>
   <br />
-  <img src="md/20260415095528343.jpg" width="300" />
+  <img src="readme-assets/gallery/10.jpg" width="300" />
 </details>
 
 ## <a id="tech"></a> 🛠️ Teknolojiler
