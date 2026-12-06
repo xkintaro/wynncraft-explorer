@@ -1,8 +1,8 @@
 <a href="README.md">
- <img src="https://img.shields.io/badge/Language-English-blue?style=flat-square&logo=google-translate&logoColor=white" alt="English">
+  <img src="https://img.shields.io/badge/Language-English-blue?style=flat-square&logo=google-translate&logoColor=white" alt="English">
 </a>
 <a href="README-TR.md">
- <img src="https://img.shields.io/badge/Dil-Türkçe-red?style=flat-square&logo=google-translate&logoColor=white" alt="Türkçe">
+  <img src="https://img.shields.io/badge/Language-Türkçe-red?style=flat-square&logo=google-translate&logoColor=white" alt="Türkçe">
 </a>
 
   <br />
@@ -24,10 +24,14 @@
 ![Wynncraft API](https://img.shields.io/badge/Wynncraft_API_v3-6495ED?style=for-the-badge)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
-  <p>    
+  <p>
+    <a href="#demo">Demo</a> •
+    <a href="#info">Bilgilendirme</a> •
+    <a href="#about">Hakkında</a> •
     <a href="#modules">Modüller</a> •
-    <a href="#technologies">Teknolojiler</a> •
-    <a href="#installation">Kurulum</a> •
+    <a href="#tech">Teknolojiler</a> •
+    <a href="#setup">Kurulum</a> •
+    <a href="#api">API</a> •
     <a href="#license">Lisans</a>
   </p>
 
@@ -35,15 +39,19 @@
   <br />
 </div>
 
-## 📷 Demo Link
+## <a id="demo"></a> 📷 Demo
 
 - [https://wynncraft-explorer.vercel.app/](https://wynncraft-explorer.vercel.app/)
 
-## 📋 Hakkında
+## <a id="info"></a> 📌 Bilgilendirme
+
+Wynncraft oyun verileri, isim hakları ve oyun içi materyaller tamamen **Wynncraft LLC**'ye aittir. Bu web sayfası resmi bir Wynncraft ürünü değildir.
+
+## <a id="about"></a> 📋 Hakkında
 
 **Wynncraft Explorer**, popüler Minecraft MMORPG'si Wynncraft için geliştirilmiş modern ve hızlı bir veri analiz platformudur. Next.js, React, TypeScript ve modern web teknolojileri ile inşa edilmiş olup; oyuncular, karakterler, guild'ler, sınıflar (classes), yetenek ağaçları (ability trees) ve liderlik tabloları (leaderboards) hakkında detaylı istatistikleri resmi Wynncraft API'si aracılığıyla incelemek için zengin ve estetik bir arayüz sunar. Proje; güçlü bir TypeScript tabanlı mimari ve Next.js App Router kullanarak performansa, güvenilirliğe ve akıcı bir kullanıcı deneyimine odaklanır.
 
-## 📦 Modüller <a id="modules"></a>
+## <a id="modules"></a> 📦 Modüller
 
 ### 👤 Oyuncu Modülü (`app/player/`)
 
@@ -111,7 +119,7 @@ Wynncraft'ın karmaşık karakter sınıf şablonlarını inceler.
   <img src="md/20260415095528343.jpg" width="300" />
 </details>
 
-## 🛠️ Teknolojiler <a id="technologies"></a>
+## <a id="tech"></a> 🛠️ Teknolojiler
 
 - **Next.js**: Optimum performans için App Router ve Server Components kullanan modern React framework'ü.
 - **React 19**: Eşzamanlı (concurrent) render etme ve sunucu eylemlerini (server actions) içeren temel kullanıcı arayüzü kütüphanesi.
@@ -120,7 +128,7 @@ Wynncraft'ın karmaşık karakter sınıf şablonlarını inceler.
 - **TypeScript**: Güvenilir ve ölçeklenebilir geliştirme için JavaScript üzerine inşa edilmiş strongly typed (güçlü tipli) programlama dili.
 - **Wynncraft API v3**: Gerçek zamanlı oyun verilerini, oyuncuları ve guild'leri çekmek için kullanılan resmi genel servis.
 
-## 🚀 Kurulum <a id="installation"></a>
+## <a id="setup"></a> 🚀 Kurulum
 
 Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları takip edebilirsiniz.
 
@@ -145,7 +153,7 @@ Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları takip 
 
    Uygulama arka planda derlenecek ve varsayılan olarak **`http://localhost:3000`** adresinde erişilebilir olacaktır.
 
-## 🔌 API / Servis Entegrasyonları (`api/` Klasörü)
+## <a id="api"></a> 🔌 API / Servis Entegrasyonları (`api/` Klasörü)
 
 Verileri güvenli ve modüler bir yapıda kullanıcı arayüzüne besleyen iş zekası / servis katmanımızdır. İstekler bu noktada işlenerek Client veya Server Component'lere sunulur:
 
@@ -155,12 +163,12 @@ Verileri güvenli ve modüler bir yapıda kullanıcı arayüzüne besleyen iş z
 - **`classService.ts` & `abilityService.ts`**: Oyun içi sınıf yeteneklerini modelleyen servis yapıları.
 - **`leaderboardsService.ts` & `newsService.ts`**: Liderlik tabloları ve haber isteklerini yürüten API bağlayıcıları.
 
-## 📄 Yasal Uyarı ve Lisans <a id="license"></a>
+## <a id="license"></a> 📄 Lisans
 
-Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır. Topluluğun yararına açık kaynak kodlu olarak geliştirilmektedir. Wynncraft oyun verileri, isim hakları ve oyun içi materyaller tamamen **Wynncraft LLC**'ye aittir. Bu web sayfası resmi bir Wynncraft ürünü değildir.
+Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır. Topluluğun yararına açık kaynak kodlu olarak geliştirilmektedir.
 
 #
 
 <p align="center">
-  <sub>❤️ Developed by "Mustafa TAŞAL" (kintaro)</sub>
+  <sub>❤️ Mustafa TAŞAL (kintaro)</sub>
 </p>

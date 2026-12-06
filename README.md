@@ -1,8 +1,8 @@
 <a href="README.md">
- <img src="https://img.shields.io/badge/Language-English-blue?style=flat-square&logo=google-translate&logoColor=white" alt="English">
+  <img src="https://img.shields.io/badge/Language-English-blue?style=flat-square&logo=google-translate&logoColor=white" alt="English">
 </a>
 <a href="README-TR.md">
- <img src="https://img.shields.io/badge/Dil-Türkçe-red?style=flat-square&logo=google-translate&logoColor=white" alt="Türkçe">
+  <img src="https://img.shields.io/badge/Language-Türkçe-red?style=flat-square&logo=google-translate&logoColor=white" alt="Türkçe">
 </a>
 
   <br />
@@ -24,10 +24,14 @@
 ![Wynncraft API](https://img.shields.io/badge/Wynncraft_API_v3-6495ED?style=for-the-badge)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
-  <p>    
+  <p>
+    <a href="#demo">Demo</a> •
+    <a href="#info">Info</a> •
+    <a href="#about">About</a> •
     <a href="#modules">Modules</a> •
-    <a href="#technologies">Technologies</a> •
-    <a href="#installation">Installation</a> •
+    <a href="#tech">Tech</a> •
+    <a href="#setup">Setup</a> •
+    <a href="#api">API</a> •
     <a href="#license">License</a>
   </p>
 
@@ -35,15 +39,19 @@
   <br />
 </div>
 
-## 📷 Demo Link
+## <a id="demo"></a> 📷 Demo
 
 - [https://wynncraft-explorer.vercel.app/](https://wynncraft-explorer.vercel.app/)
 
-## 📋 About
+## <a id="info"></a> 📌 Info
+
+Wynncraft game data, naming rights, and in-game materials belong entirely to **Wynncraft LLC**. This webpage is not an official Wynncraft product.
+
+## <a id="about"></a> 📋 About
 
 **Wynncraft Explorer** is a modern and fast data analysis platform developed for the popular Minecraft MMORPG Wynncraft. Built with Next.js, React, TypeScript, and modern web technologies, it provides a rich and aesthetic interface for exploring detailed statistics about players, characters, guilds, classes, ability trees, and leaderboards through the official Wynncraft API. The project focuses on performance, reliability, and a smooth user experience using a strong TypeScript-based architecture and Next.js App Router.
 
-## 📦 Modules <a id="modules"></a>
+## <a id="modules"></a> 📦 Modules
 
 ### 👤 Player Module (`app/player/`)
 
@@ -111,7 +119,7 @@ Examines Wynncraft's complex character class templates.
   <img src="md/20260415095528343.jpg" width="300" />
 </details>
 
-## 🛠️ Technologies <a id="technologies"></a>
+## <a id="tech"></a> 🛠️ Tech
 
 - **Next.js**: Modern React framework utilizing App Router and Server Components for optimal performance.
 - **React 19**: The core user interface library featuring concurrent rendering and server actions.
@@ -120,7 +128,7 @@ Examines Wynncraft's complex character class templates.
 - **TypeScript**: Strongly typed programming language building on top of JavaScript for robust development.
 - **Wynncraft API v3**: The official public service used to fetch real-time game data, players, and guilds.
 
-## 🚀 <a id="installation"></a> Installation
+## <a id="setup"></a> 🚀 Setup
 
 You can follow the steps below to run the project in your local environment.
 
@@ -145,7 +153,7 @@ You can follow the steps below to run the project in your local environment.
 
    The application will be compiled in the background and will be available at **`http://localhost:3000`** by default.
 
-## 🔌 API / Service Integrations (`api/` Folder)
+## <a id="api"></a> 🔌 API / Service Integrations (`api/` Folder)
 
 Our business intelligence / service layer that feeds data to the user interface in a secure and modular structure. Requests are processed at this point and served to Client or Server Components:
 
@@ -155,12 +163,12 @@ Our business intelligence / service layer that feeds data to the user interface 
 - **`classService.ts` & `abilityService.ts`**: Service structures modeling in-game class abilities.
 - **`leaderboardsService.ts` & `newsService.ts`**: API connectors executing leaderboard and news requests.
 
-## 📄 Legal Notice and License <a id="license"></a>
+## <a id="license"></a> 📄 License
 
-This project is licensed under the [MIT License](LICENSE). It is being developed as open source for the benefit of the community. Wynncraft game data, naming rights, and in-game materials belong entirely to **Wynncraft LLC**. This webpage is not an official Wynncraft product.
+This project is licensed under the [MIT License](LICENSE). It is being developed as open source for the benefit of the community.
 
 #
 
 <p align="center">
-  <sub>❤️ Developed by "Mustafa TAŞAL" (kintaro)</sub>
+  <sub>❤️ Mustafa TAŞAL (kintaro)</sub>
 </p>
