@@ -1,17 +1,7 @@
-import { GuildService } from '@/api/guildService';
-
 import TerritoryListClient from './TerritoryListClient';
 
-export default async function TerritoriesPage() {
+export const metadata = { title: 'Territories' };
 
-    const data = await GuildService.getTerritoryList() as Record<string, any>;
-
-    const territories = Object.entries(data).map(([name, info]) => ({
-        name,
-        ...info
-    }));
-
-    return <TerritoryListClient territories={territories} />;
-
+export default function TerritoriesPage() {
+    return <TerritoryListClient />;
 }
-

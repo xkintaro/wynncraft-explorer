@@ -2,6 +2,8 @@ import { NewsService } from '@/api/newsService';
 
 import Link from 'next/link';
 
+import { formatDate } from '@/lib/format';
+
 import {
     ArrowLeft,
     MessageSquare,
@@ -11,18 +13,11 @@ import {
     Newspaper,
 } from 'lucide-react';
 
-interface NewsItem {
-    title: string;
-    date: string;
-    forumThread: string;
-    author: string;
-    content: string;
-    comments: string;
-}
+export const metadata = { title: 'News' };
 
 export default async function NewsPage() {
 
-    const data = await NewsService.getLatest() as NewsItem[];
+    const data = await NewsService.getLatest();
 
     return (
 
@@ -64,7 +59,7 @@ export default async function NewsPage() {
 
                                 {index === 0 ? <Flame /> : <FileText />}
 
-                                {news.date}
+                                {formatDate(news.date)}
 
                             </div>
 

@@ -4,15 +4,18 @@ import { useState, useMemo } from 'react';
 
 import Link from 'next/link';
 
-import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import Pagination from '@/components/Pagination';
+import PlayerImage from '@/components/PlayerImage';
+
+import { formatNumber } from '@/lib/format';
+
+import { Search } from 'lucide-react';
 
 interface Member {
     name: string;
     rank: string;
     uuid: string;
     contributed: number;
-    online: boolean;
-    server?: string;
 }
 
 export default function GuildMemberListClient({ members, totalCount }: { members: Member[], totalCount: number }) {
@@ -80,6 +83,7 @@ export default function GuildMemberListClient({ members, totalCount }: { members
 
                 <input
                     type="text"
+                    aria-label="Search member name or rank"
                     placeholder="SEARCH MEMBER NAME OR RANK..."
                     value={search}
                     onChange={(e) => {
@@ -103,17 +107,17 @@ export default function GuildMemberListClient({ members, totalCount }: { members
 
                         <div className="global-table-wrapper">
 
-                            <table >
+                            <table>
 
                                 <thead>
 
                                     <tr>
 
-                                        <th>
+                                        <th className="lg:w-1/4">
                                             Rank
                                         </th>
 
-                                        <th>
+                                        <th className="lg:w-1/3">
                                             Name
                                         </th>
 
@@ -129,7 +133,7 @@ export default function GuildMemberListClient({ members, totalCount }: { members
 
                                     {paginatedMembers.map((member) => (
 
-                                        <tr key={member.uuid}>
+                                        <tr key={member.name}>
 
                                             <td>
 
@@ -141,13 +145,9 @@ export default function GuildMemberListClient({ members, totalCount }: { members
 
                                             <td>
 
-                                                <Link href={`/player/${member.uuid || member.name}`} className="flex items-center gap-3">
+                                                <Link href={`/player/${member.uuid || member.name}`} prefetch={false} className="flex items-center gap-3">
 
-                                                    <img
-                                                        src={`https://visage.surgeplay.com/bust/32/${member.uuid}`}
-                                                        className="table-avatar"
-                                                        alt={member.name}
-                                                    />
+                                                    <PlayerImage uuid={member.uuid} name={member.name} variant="bust" size={64} className="table-avatar" />
 
                                                     <span className="table-username">
                                                         {member.name}
@@ -158,7 +158,7 @@ export default function GuildMemberListClient({ members, totalCount }: { members
                                             </td>
 
                                             <td>
-                                                {member.contributed?.toLocaleString() || 0}
+                                                {formatNumber(member.contributed)}
                                             </td>
 
                                         </tr>
@@ -171,39 +171,7 @@ export default function GuildMemberListClient({ members, totalCount }: { members
 
                         </div>
 
-                        {totalPages > 1 && (
-
-                            <div className="flex items-center justify-center gap-2">
-
-                                <button
-                                    disabled={currentPage === 1}
-                                    onClick={() => setCurrentPage(p => p - 1)}
-                                    className="guild-pagination-btn"
-                                >
-
-                                    <ChevronLeft />
-
-                                </button>
-
-                                <div className="guild-pagination-info">
-
-                                    Page {currentPage} <span className="text-black/20">/</span> {totalPages}
-
-                                </div>
-
-                                <button
-                                    disabled={currentPage === totalPages}
-                                    onClick={() => setCurrentPage(p => p + 1)}
-                                    className="guild-pagination-btn"
-                                >
-
-                                    <ChevronRight />
-
-                                </button>
-
-                            </div>
-
-                        )}
+                        <Pagination page={currentPage} totalPages={totalPages} onChange={setCurrentPage} />
 
                     </>
                 )

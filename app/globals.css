@@ -3,8 +3,7 @@
 @theme {
   --font-jersey: var(--font-jersey);
 
-  --shadow-retro-sm: 4px 4px 0px 0px rgba(0, 0, 0, 0.7);
-  --shadow-retro-lg: 8px 8px 0px 0px rgba(0, 0, 0, 0.7);
+  --shadow-retro-sm: 4px 4px 0px 0px #000;
 }
 
 @keyframes fade-in {
@@ -20,6 +19,11 @@
 }
 
 @layer base {
+  :root {
+    --frame-border: 3px;
+    --frame-shadow: 5px;
+  }
+
   body {
     font-family: var(--font-inter);
   }
@@ -40,7 +44,32 @@
   }
 }
 
-@layer utilities {}
+/*
+ * Borders follow nesting, not the page:
+ *   frame                      a box standing directly on the page (thick border and shadow)
+ *   border-2 border-black      a box or icon tile inside a frame, never with a shadow
+ *   border-2 border-black/10   a line between rows
+ * shadow-retro-sm is only for controls: buttons, tabs, the menu.
+ */
+@utility frame {
+  border: var(--frame-border) solid #000;
+  box-shadow: var(--frame-shadow) var(--frame-shadow) 0 0 #000;
+}
+
+/* A frame that is a link: it presses into its shadow. */
+@utility frame-press {
+  transition: translate 150ms, box-shadow 150ms, background-color 150ms;
+
+  &:hover {
+    translate: var(--frame-shadow) var(--frame-shadow);
+    box-shadow: 0 0 0 0 #000;
+  }
+}
+
+@utility scrollbar-gutter-stable {
+  /* Keeps pages with and without a scrollbar aligned */
+  scrollbar-gutter: stable;
+}
 
 @layer components {
   .global-container {
@@ -52,13 +81,15 @@
 
   .global-header {
     @apply flex items-center gap-4 sm:gap-6 mb-8 sm:mb-10 lg:mb-12;
+    /* Room for the menu button, which sits top right below xl */
+    @apply max-xl:pr-14;
   }
 
   .global-title {
     @apply text-4xl sm:text-6xl lg:text-7xl;
     @apply font-jersey uppercase tracking-wider leading-none;
     @apply flex items-center gap-2 sm:gap-4;
-    @apply whitespace-nowrap;
+    @apply min-w-0 wrap-anywhere;
 
     & svg,
     & i {
@@ -89,12 +120,105 @@
     }
   }
 
+  .section-title {
+    @apply flex items-center gap-3 pb-3 border-b-3 border-black;
+    @apply text-4xl sm:text-5xl font-jersey uppercase leading-none;
+
+    & svg {
+      @apply size-7 sm:size-8;
+    }
+  }
+
+  .panel {
+    @apply frame bg-white;
+    @apply p-4 sm:p-6 min-w-0;
+  }
+
+  .panel-title {
+    @apply flex items-center gap-3;
+    @apply text-3xl font-jersey uppercase tracking-wide leading-none;
+
+    & svg {
+      @apply size-6;
+    }
+  }
+
+  /*
+   * Greys out every element that holds only text, and leaves borders, icons and fixed labels
+   * (dt, th, .label) as they are. Nothing here may change an element's height.
+   */
+  .skeleton {
+    @apply select-none;
+
+    & :is(h1, h2, h3, h4, p, span, dd, td, a, div):not(:has(*), :empty, .label, thead *) {
+      width: fit-content;
+      color: transparent !important;
+      background-image: linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.12)) !important;
+      animation: var(--animate-pulse);
+    }
+
+    & td:not(:has(*), :empty) {
+      background: linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.12)) center / calc(100% - 2.5rem) 1.25rem no-repeat !important;
+    }
+
+    & .text-center > * {
+      margin-inline: auto;
+    }
+
+    & .md\:text-left > * {
+      @apply md:mx-0;
+    }
+  }
+
+  .count-badge {
+    @apply shrink-0 px-3 py-2 bg-black text-white;
+    @apply text-xs font-black uppercase tracking-widest leading-none;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-2;
+    @apply text-xs font-black uppercase tracking-widest text-black/50 transition-colors;
+
+    & svg {
+      @apply size-4 transition-transform;
+    }
+
+    &:hover,
+    .group:hover &,
+    .class-card:hover & {
+      @apply text-black;
+
+      & svg {
+        @apply translate-x-1;
+      }
+    }
+  }
+
+  .status-card {
+    @apply frame bg-white;
+    @apply p-6 sm:p-10 mb-10 mr-2;
+    .code {
+      @apply block font-jersey uppercase leading-none text-7xl sm:text-9xl text-amber-400;
+      @apply mb-4;
+    }
+    .message {
+      @apply max-w-2xl text-sm sm:text-base font-bold text-black/60;
+    }
+  }
+  .status-btn {
+    @apply inline-flex items-center justify-center px-8 py-4;
+    @apply border-2 border-black bg-amber-400 shadow-retro-sm;
+    @apply text-xs font-black uppercase tracking-widest;
+    @apply transition-all cursor-pointer hover:shadow-none hover:translate-x-1 hover:translate-y-1;
+  }
+
   .global-table-wrapper {
-    @apply border-2 border-black bg-white;
+    @apply frame bg-white;
     @apply overflow-x-auto;
 
     & table {
-      @apply w-full text-left border-collapse;
+      /* Fixed columns stay put when the data replaces the skeleton; phones scroll sideways instead */
+      @apply w-full text-left border-collapse lg:table-fixed;
 
       & thead {
         & tr {
@@ -115,7 +239,7 @@
 
           & td {
             @apply p-5 w-fit;
-            @apply border-r-2 border-black;
+            @apply not-last:border-r-2 border-black;
             @apply text-2xl text-black/50 font-jersey;
 
             .table-avatar {
@@ -124,6 +248,14 @@
 
             .table-username {
               @apply text-black uppercase tracking-wide;
+            }
+
+            .table-prefix {
+              @apply text-lg text-black/50;
+            }
+
+            &.table-main-value {
+              @apply text-black;
             }
           }
         }
@@ -135,8 +267,7 @@
 
   .news-card {
     @apply relative p-6 py-8 sm:p-8 sm:py-10 lg:p-10 lg:py-12;
-    @apply border-3 border-black bg-white;
-    @apply transition-all lg:shadow-retro-lg lg:hover:shadow-none lg:hover:translate-x-1 lg:hover:translate-y-1;
+    @apply frame bg-white;
 
     .badge-date {
       @apply bg-amber-400 border-2 border-black;
@@ -175,7 +306,7 @@
     .footer {
       @apply flex flex-col md:flex-row items-stretch md:items-center justify-between;
       @apply gap-6 pt-8;
-      @apply border-t-2 border-black/50 border-dashed;
+      @apply border-t-2 border-black/10;
     }
 
     .comments-icon {
@@ -216,68 +347,30 @@
   /*--------------| Leaderboards End |--------------*/
 
   .leaderboard-card {
-    @apply bg-white border-2 border-black;
-    @apply flex flex-col justify-between;
-    @apply p-4 sm:p-6 lg:p-8;
-    @apply transition-all hover:shadow-retro-lg hover:-translate-x-2 hover:-translate-y-2;
-
-    .icon {
-      @apply size-12 sm:size-16;
-      @apply flex items-center justify-center;
-      @apply border-2 border-black;
-      @apply shadow-retro-sm transition-transform;
-      @apply mb-4 sm:mb-6;
-
-      & svg,
-      & i {
-        @apply size-6 sm:size-8 text-black;
-      }
-    }
-
-    &:hover .icon {
-      @apply rotate-6;
-    }
+    @apply flex items-center justify-between gap-3;
+    @apply px-4 py-4 sm:px-5;
+    @apply frame frame-press bg-white hover:bg-amber-400;
 
     .title {
-      @apply text-2xl sm:text-3xl;
-      @apply text-black font-jersey;
-      @apply uppercase tracking-wide leading-none;
-      @apply underline decoration-black/5 underline-offset-4;
-      @apply transition-all;
-      @apply mb-4;
+      @apply text-2xl font-jersey uppercase tracking-wide leading-none;
     }
 
-    &:hover .title {
-      @apply decoration-black;
-    }
-
-    .btn {
-      @apply text-xs text-black/50 font-black;
-      @apply flex items-center gap-2 uppercase tracking-widest;
-      @apply transition-all;
-
-      & svg,
-      & i {
-        @apply size-4;
-      }
-    }
-
-    &:hover .btn {
-      @apply gap-4 text-black;
+    & svg {
+      @apply size-5;
     }
   }
 
   /* Details Page */
   .podium-card {
     @apply relative p-8;
-    @apply border-4 border-black xl:shadow-retro-lg;
+    @apply frame;
 
     .rank-badge {
       @apply absolute z-10;
       @apply -top-4 -right-4 sm:-top-6 sm:-right-6;
       @apply flex items-center justify-center;
-      @apply text-black font-jersey shadow-retro-sm;
-      @apply border-4 border-black bg-white;
+      @apply text-black font-jersey;
+      @apply border-3 border-black bg-white;
       @apply text-3xl sm:text-4xl;
       @apply size-12 sm:size-16;
     }
@@ -285,7 +378,7 @@
     div .avatar-badge {
       @apply relative flex items-center justify-center overflow-hidden;
       @apply size-24;
-      @apply border-4 border-black bg-white shadow-retro-sm;
+      @apply border-2 border-black bg-white;
       @apply mb-6;
 
       .line {
@@ -321,24 +414,20 @@
 
       .item {
         @apply flex items-center justify-between;
-        @apply text-xs text-black/40 font-bold uppercase tracking-widest;
+        @apply text-xs text-black/60 font-bold uppercase tracking-widest;
 
-        .default {
+        .main {
+          @apply text-black text-2xl font-jersey leading-none;
+        }
+
+        .other {
           @apply text-black text-base font-jersey;
-        }
-
-        .xp {
-          @apply text-emerald-600 text-xs font-black truncate max-w-[180px];
-        }
-
-        .territories {
-          @apply text-blue-500 text-base font-jersey;
         }
       }
     }
 
     .btn {
-      @apply flex items-center justify-center;
+      @apply mt-auto flex items-center justify-center;
       @apply w-full py-3 gap-2;
       @apply border-2 border-black bg-black text-white;
       @apply transition-all hover:bg-white hover:text-black;
@@ -362,16 +451,15 @@
 
   .guild-search-bar {
     @apply relative flex items-center px-4 gap-3;
-    @apply border-2 border-black bg-white sm:shadow-retro-sm;
-    @apply transition-all sm:focus-within:shadow-none sm:focus-within:translate-x-1 sm:focus-within:translate-y-1;
+    @apply frame bg-white transition-colors focus-within:bg-amber-50;
 
     & svg,
     & i {
-      @apply size-5 text-black/30;
+      @apply size-5 text-black/50;
     }
 
     & input {
-      @apply w-full py-4 text-sm font-black tracking-widest bg-transparent outline-none placeholder:text-black/30;
+      @apply w-full py-4 text-sm font-black tracking-widest bg-transparent outline-none placeholder:text-black/50;
     }
   }
 
@@ -386,19 +474,18 @@
 
   .guild-card {
     @apply relative flex items-center justify-between p-6;
-    @apply border-2 border-black bg-white shadow-retro-sm;
-    @apply transition-all hover:shadow-none hover:translate-x-1 hover:translate-y-1;
+    @apply frame frame-press bg-white;
 
     .content {
       @apply flex items-center gap-4;
 
       .icon {
         @apply flex items-center justify-center;
-        @apply size-12 border-2 border-dashed border-black/20;
+        @apply size-12 border-2 border-black;
 
         svg,
         i {
-          @apply size-6 text-black/20 block;
+          @apply size-6 text-black/60 block;
         }
       }
 
@@ -411,7 +498,7 @@
       div .prefix {
         @apply text-xs font-bold;
         @apply uppercase;
-        @apply border border-black text-black/50;
+        @apply border-2 border-black/20 text-black/60;
         @apply px-1.5 py-0.5;
       }
     }
@@ -457,19 +544,19 @@
   .guild-empty {
     @apply flex flex-col items-center justify-center text-center;
     @apply py-16 sm:py-24 px-4;
-    @apply text-black/20 border-2 border-black border-dashed;
+    @apply text-black/50 border-2 border-black border-dashed;
     @apply uppercase font-black tracking-widest;
   }
 
   .territory-card {
     @apply relative p-6 h-full;
-    @apply border-2 border-black bg-white shadow-retro-sm;
-    @apply transition-all hover:shadow-none hover:translate-x-1 hover:translate-y-1;
+    @apply frame frame-press bg-white;
 
     .header {
       @apply flex items-center justify-between;
-      @apply border-b border-black/50 border-dashed;
-      @apply mb-4 pb-4;
+      @apply border-b-2 border-black/10;
+      /* Room for a two-line name, so that every row of cards has the same height */
+      @apply mb-4 pb-4 min-h-[4.125rem];
 
       .title {
         @apply text-2xl font-jersey uppercase tracking-wider leading-none;
@@ -478,7 +565,7 @@
       .icon {
         @apply flex items-center justify-center shrink-0;
         @apply size-8;
-        @apply border border-black;
+        @apply border-2 border-black;
 
         svg,
         i {
@@ -506,7 +593,7 @@
   }
 
   .guild-stat-card {
-    @apply relative border-2 border-black bg-white p-6 shadow-retro-sm overflow-hidden;
+    @apply relative frame bg-white p-4 sm:p-6;
 
     .header {
       @apply flex items-center justify-between;
@@ -525,6 +612,10 @@
     .value {
       @apply font-jersey text-4xl uppercase leading-none;
     }
+
+    .note {
+      @apply mt-2 text-xs font-bold text-black/50;
+    }
   }
 
   .guild-founded {
@@ -539,64 +630,12 @@
     }
   }
 
-  .guild-leader-subtitle {
-    @apply text-xs text-black/50 font-bold;
-    @apply uppercase tracking-widest block;
-    @apply mb-1;
-  }
-
-  .guild-leader-title,
   .guild-roster-title {
     @apply text-4xl font-jersey uppercase tracking-wider;
   }
 
-  .guild-leader-card {
-    @apply relative max-w-md p-8 border-4 border-black bg-white sm:shadow-retro-lg overflow-hidden transition-all sm:hover:shadow-none sm:hover:translate-x-1 sm:hover:translate-y-1;
-
-    .header {
-      @apply flex items-center gap-6;
-    }
-
-    .owner-badge {
-      @apply text-xs font-black uppercase px-2 py-0.5 bg-black text-white border border-black mb-2 inline-block tracking-widest;
-    }
-
-    .owner-name {
-      @apply text-4xl font-jersey uppercase tracking-wider mb-1 leading-none;
-    }
-
-    .owner-online {
-      @apply text-xs font-black text-emerald-600 tracking-widest uppercase italic;
-    }
-
-    .owner-offline {
-      @apply text-xs font-black text-black/50 tracking-widest uppercase italic;
-    }
-
-    .footer {
-      @apply mt-8 pt-6 border-t-2 border-black border-dashed flex items-center justify-between;
-
-      .contribution-label {
-        @apply text-xs font-black uppercase text-black/50 block;
-      }
-
-      .contribution-value {
-        @apply font-jersey text-2xl;
-      }
-
-      .btn {
-        @apply size-10 border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-all;
-
-        & svg,
-        & i {
-          @apply size-4;
-        }
-      }
-    }
-  }
-
   .guild-total-members {
-    @apply text-xs font-black uppercase text-black/40 tracking-widest leading-none;
+    @apply text-xs font-black uppercase text-black/50 tracking-widest leading-none;
   }
 
   .guild-matched-members {
@@ -606,7 +645,7 @@
   .guild-rank-badge {
     @apply text-sm;
     @apply px-2 py-0.5;
-    @apply border border-black;
+    @apply border-2 border-black/20;
     @apply uppercase tracking-widest;
   }
 
@@ -615,32 +654,24 @@
   /*--------------| Classes |--------------*/
 
   .class-card {
-    @apply flex flex-col p-6 overflow-hidden;
-    @apply border-4 border-black bg-white lg:shadow-retro-lg;
-    @apply transition-all lg:hover:shadow-none lg:hover:translate-x-1 lg:hover:translate-y-1;
+    @apply grid grid-cols-1 lg:grid-cols-[17rem_1fr_17rem] gap-6 lg:gap-8 p-5 sm:p-6;
+    @apply frame frame-press bg-white;
 
     .icon {
-      @apply border-2 border-black bg-white shadow-retro-sm;
-      @apply transition-all p-4;
+      @apply border-2 border-black bg-white p-3;
 
-      svg,
-      i {
+      svg {
         @apply size-8;
       }
-    }
-
-    &:hover .icon {
-      @apply -rotate-6;
     }
 
     .difficulty-label {
       @apply text-xs font-black text-black/50;
       @apply uppercase tracking-widest;
-      @apply mb-1;
     }
 
     .title {
-      @apply text-4xl font-jersey uppercase tracking-wider;
+      @apply text-3xl font-jersey uppercase tracking-wide leading-none;
       @apply mb-2;
     }
 

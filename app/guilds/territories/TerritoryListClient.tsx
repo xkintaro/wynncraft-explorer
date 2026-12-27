@@ -4,23 +4,27 @@ import { useState, useMemo } from 'react';
 
 import Link from 'next/link';
 
-import { ArrowLeft, MapPin, Search, ChevronRight, ChevronLeft } from 'lucide-react';
+import { ArrowLeft, MapPin, Search } from 'lucide-react';
 
-interface TerritoryItem {
-    name: string;
-    guild: {
-        uuid: string;
-        name: string;
-        prefix: string;
-    };
-    acquired: string;
-    location: {
-        start: [number, number];
-        end: [number, number];
-    };
-}
+import ListError from '@/components/ListError';
+import Pagination from '@/components/Pagination';
+import Skeleton from '@/components/Skeleton';
 
-export default function TerritoryListClient({ territories }: { territories: TerritoryItem[] }) {
+import { formatDate, formatNumber } from '@/lib/format';
+import { useApi } from '@/lib/useApi';
+
+import type { Territory } from '@/app/api/territories/route';
+
+const PLACEHOLDER: Territory[] = Array.from({ length: 42 }, (_, i) => ({
+    name: `Territory ${i}`,
+    guild: { name: 'Guild name', prefix: 'ABC' },
+    acquired: '2026-01-01T00:00:00Z',
+    start: [1000, -1000],
+}));
+
+export default function TerritoryListClient() {
+
+    const { data: territories, failed, retry } = useApi<Territory[]>('/api/territories');
 
     const [search, setSearch] = useState('');
 
@@ -30,14 +34,16 @@ export default function TerritoryListClient({ territories }: { territories: Terr
 
     const filteredTerritories = useMemo(() => {
 
+        if (!territories) return PLACEHOLDER;
+
         if (!search) return territories;
 
         const s = search.toLowerCase();
 
         return territories.filter(t =>
             t.name.toLowerCase().includes(s) ||
-            t.guild.name.toLowerCase().includes(s) ||
-            t.guild.prefix.toLowerCase().includes(s)
+            t.guild?.name.toLowerCase().includes(s) ||
+            t.guild?.prefix.toLowerCase().includes(s)
         );
 
     }, [territories, search]);
@@ -58,7 +64,7 @@ export default function TerritoryListClient({ territories }: { territories: Terr
 
             <header className="global-header">
 
-                <Link href="/" className="global-back-btn">
+                <Link href="/" className="global-back-btn" aria-label="Go back">
                     <ArrowLeft />
                 </Link>
 
@@ -80,6 +86,7 @@ export default function TerritoryListClient({ territories }: { territories: Terr
 
                     <input
                         type="text"
+                        aria-label="Search territory or guild"
                         placeholder="SEARCH TERRITORY OR GUILD..."
                         value={search}
                         onChange={(e) => {
@@ -97,12 +104,14 @@ export default function TerritoryListClient({ territories }: { territories: Terr
                     </span>
 
                     <span className="guild-result-count">
-                        {filteredTerritories.length}
+                        {territories ? formatNumber(filteredTerritories.length) : '...'}
                     </span>
 
                 </div>
 
-                {filteredTerritories.length === 0 ? (
+                {failed ? (
+                    <ListError onRetry={retry} />
+                ) : filteredTerritories.length === 0 ? (
 
                     <div className="guild-empty">
                         No territories found matching your criteria
@@ -110,7 +119,7 @@ export default function TerritoryListClient({ territories }: { territories: Terr
 
                 ) : (
 
-                    <>
+                    <Skeleton active={!territories}>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -138,12 +147,17 @@ export default function TerritoryListClient({ territories }: { territories: Terr
                                                 Owner
                                             </span>
 
-                                            <Link
-                                                href={`/guilds/${encodeURIComponent(territory.guild.name)}`}
-                                                className="value"
-                                            >
-                                                {territory.guild.name} [{territory.guild.prefix}]
-                                            </Link>
+                                            {territory.guild ? (
+                                                <Link
+                                                    href={`/guilds/${encodeURIComponent(territory.guild.name)}`}
+                                                    prefetch={false}
+                                                    className="value"
+                                                >
+                                                    {territory.guild.name} [{territory.guild.prefix}]
+                                                </Link>
+                                            ) : (
+                                                <span className="value">None</span>
+                                            )}
 
                                         </div>
 
@@ -154,7 +168,7 @@ export default function TerritoryListClient({ territories }: { territories: Terr
                                             </span>
 
                                             <span className="value">
-                                                {territory.acquired.split('T')[0]}
+                                                {formatDate(territory.acquired)}
                                             </span>
 
                                         </div>
@@ -166,7 +180,7 @@ export default function TerritoryListClient({ territories }: { territories: Terr
                                             </span>
 
                                             <span className="value">
-                                                {territory.location.start[0]}, {territory.location.start[1]}
+                                                {territory.start[0]}, {territory.start[1]}
                                             </span>
 
                                         </div>
@@ -179,47 +193,9 @@ export default function TerritoryListClient({ territories }: { territories: Terr
 
                         </div>
 
-                        {totalPages > 1 && (
+                        <Pagination page={currentPage} totalPages={totalPages} onChange={setCurrentPage} />
 
-                            <div className="flex items-center justify-center gap-2">
-
-                                <button
-                                    disabled={currentPage === 1}
-                                    onClick={() => {
-                                        setCurrentPage(p => p - 1);
-                                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                                    }}
-                                    className="guild-pagination-btn"
-                                >
-
-                                    <ChevronLeft />
-
-                                </button>
-
-                                <div className="guild-pagination-info">
-
-                                    Page {currentPage} <span>/</span> {totalPages}
-
-                                </div>
-
-                                <button
-                                    disabled={currentPage === totalPages}
-                                    onClick={() => {
-                                        setCurrentPage(p => p + 1);
-                                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                                    }}
-                                    className="guild-pagination-btn"
-                                >
-
-                                    <ChevronRight />
-
-                                </button>
-
-                            </div>
-
-                        )}
-
-                    </>
+                    </Skeleton>
 
                 )}
 

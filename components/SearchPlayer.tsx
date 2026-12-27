@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
-import { Search, Shield } from 'lucide-react';
+import { Search, UserRound } from 'lucide-react';
 
 export default function SearchPlayer() {
 
@@ -28,33 +28,31 @@ export default function SearchPlayer() {
 
         <section className="relative">
 
-            <div className="absolute inset-0 bg-black translate-x-3 translate-y-3" />
-
-            <div className="relative border-4 border-black bg-white p-10 space-y-8">
+            <div className="frame bg-white p-5 sm:p-8 space-y-6">
 
                 <div className="sm:flex items-center gap-4">
 
-                    <div className="max-sm:mb-2 w-12 h-12 border-4 border-black shrink-0 bg-amber-400 flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <div className="max-sm:mb-2 w-12 h-12 border-2 border-black shrink-0 bg-amber-400 flex items-center justify-center">
 
                         <Search className="w-6 h-6 text-black" />
 
                     </div>
 
-                    <h2 className="text-5xl font-jersey uppercase tracking-wide text-nowrap">
-                        Explore Player
+                    <h2 className="text-4xl sm:text-5xl font-jersey uppercase tracking-wide text-nowrap">
+                        Find a player
                     </h2>
 
                 </div>
 
-                <div className="border-4 border-black bg-slate-50 relative group">
+                <div className="border-2 border-black bg-black/5 relative group">
 
                     <form onSubmit={handleSearch} className="flex flex-col sm:flex-row p-1">
 
                         <div className="relative flex-1 flex items-center">
 
-                            <div className="absolute left-6 text-black/20 group-focus-within:text-amber-500 transition-colors">
+                            <div className="absolute left-6 text-black/50 group-focus-within:text-amber-500 transition-colors">
 
-                                <Shield className="w-6 h-6" />
+                                <UserRound className="w-6 h-6" />
 
                             </div>
 
@@ -63,8 +61,9 @@ export default function SearchPlayer() {
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 required
+                                aria-label="Player name or UUID"
                                 placeholder="PLAYER NAME OR UUID..."
-                                className="w-full bg-transparent py-6 pl-16 pr-6 outline-none font-black tracking-widest text-sm placeholder:text-black/10"
+                                className="w-full bg-transparent py-6 pl-16 pr-6 outline-none font-black tracking-widest text-sm placeholder:text-black/50"
                             />
 
                         </div>
@@ -84,8 +83,8 @@ export default function SearchPlayer() {
 
                 </div>
 
-                <p className="text-xs font-black text-black/30 uppercase tracking-widest">
-                    * Search by player UUID or Username.
+                <p className="text-xs font-black text-black/50 uppercase tracking-widest">
+                    Works with a username or a UUID.
                 </p>
 
             </div>

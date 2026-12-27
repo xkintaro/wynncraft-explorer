@@ -2,15 +2,15 @@ import { wynnFetch } from './wynnClient';
 
 export const PlayerService = {
     getPlayer: (identifier: string,) => {
-        return wynnFetch(`/player/${identifier}`);
+        return wynnFetch<any>(`/player/${identifier}`);
     },
 
     getCharacters: (identifier: string) => {
-        return wynnFetch(`/player/${identifier}/characters`);
+        return wynnFetch<Record<string, any>>(`/player/${identifier}/characters`);
     },
 
     getCharacter: (identifier: string, characterUuid: string) => {
-        return wynnFetch(`/player/${identifier}/characters/${characterUuid}`);
+        return wynnFetch<any>(`/player/${identifier}/characters/${characterUuid}`);
     },
 
     getCharacterAbilities: (identifier: string, characterUuid: string) => {
@@ -26,8 +26,9 @@ export const PlayerService = {
     },
 
     getFullProfile: async (identifier: string) => {
+        // A failed player request is thrown so the page can tell "missing" from "API down".
         const [playerData, charactersData] = await Promise.all([
-            wynnFetch<any>(`/player/${identifier}`).catch(() => null),
+            wynnFetch<any>(`/player/${identifier}`),
             wynnFetch<any>(`/player/${identifier}/characters`).catch(() => null),
         ]);
 
@@ -42,18 +43,6 @@ export const PlayerService = {
             player: playerData,
             characters: charactersData,
             guild: guildData,
-        };
-    },
-
-    getCharacterFull: async (identifier: string, characterUuid: string) => {
-        const [characterData, abilitiesData] = await Promise.all([
-            wynnFetch<any>(`/player/${identifier}/characters/${characterUuid}`).catch(() => null),
-            wynnFetch<any>(`/player/${identifier}/characters/${characterUuid}/abilities`).catch(() => null),
-        ]);
-
-        return {
-            character: characterData,
-            abilities: abilitiesData,
         };
     },
 };

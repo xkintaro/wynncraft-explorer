@@ -1,10 +1,7 @@
-import { GuildService } from '@/api/guildService';
 import GuildListClient from './GuildListClient';
 
-export default async function GuildsPage() {
+export const metadata = { title: 'Guilds' };
 
-    const guilds = await GuildService.getGuildList();
-
-    return <GuildListClient guilds={guilds} />;
-
+export default function GuildsPage() {
+    return <GuildListClient />;
 }

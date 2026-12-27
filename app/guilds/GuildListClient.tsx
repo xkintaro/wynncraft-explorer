@@ -4,15 +4,22 @@ import { useState, useMemo } from 'react';
 
 import Link from 'next/link';
 
-import { ArrowLeft, Shield, Search, ChevronRight, Hash, ChevronLeft } from 'lucide-react';
+import { ArrowLeft, Shield, Search, ChevronRight } from 'lucide-react';
 
-interface GuildListItem {
-    name: string;
-    uuid: string;
-    prefix: string;
-}
+import ListError from '@/components/ListError';
+import Pagination from '@/components/Pagination';
+import Skeleton from '@/components/Skeleton';
 
-export default function GuildListClient({ guilds }: { guilds: Record<string, { uuid: string; prefix: string }> }) {
+import { formatNumber } from '@/lib/format';
+import { useApi } from '@/lib/useApi';
+
+import type { GuildTuple } from '@/app/api/guilds/route';
+
+const PLACEHOLDER: GuildTuple[] = Array.from({ length: 40 }, (_, i) => [`Guild name ${i}`, 'ABC']);
+
+export default function GuildListClient() {
+
+    const { data: guilds, failed, retry } = useApi<GuildTuple[]>('/api/guilds');
 
     const [search, setSearch] = useState('');
 
@@ -20,28 +27,21 @@ export default function GuildListClient({ guilds }: { guilds: Record<string, { u
 
     const pageSize = 20;
 
-    const guildEntries = useMemo(() => {
-
-        return Object.entries(guilds).map(([name, info]) => ({
-            name,
-            uuid: info.uuid,
-            prefix: info.prefix
-        }));
-
-    }, [guilds]);
 
     const filteredGuilds = useMemo(() => {
 
-        if (!search) return guildEntries;
+        if (!guilds) return PLACEHOLDER;
+
+        if (!search) return guilds;
 
         const s = search.toLowerCase();
 
-        return guildEntries.filter(g =>
-            g.name.toLowerCase().includes(s) ||
-            g.prefix.toLowerCase().includes(s)
+        return guilds.filter(([name, prefix]) =>
+            name.toLowerCase().includes(s) ||
+            prefix.toLowerCase().includes(s)
         );
 
-    }, [guildEntries, search]);
+    }, [guilds, search]);
 
     const paginatedGuilds = useMemo(() => {
 
@@ -59,7 +59,7 @@ export default function GuildListClient({ guilds }: { guilds: Record<string, { u
 
             <header className="global-header">
 
-                <Link href="/" className="global-back-btn">
+                <Link href="/" className="global-back-btn" aria-label="Go back">
 
                     <ArrowLeft />
 
@@ -83,6 +83,7 @@ export default function GuildListClient({ guilds }: { guilds: Record<string, { u
 
                     <input
                         type="text"
+                        aria-label="Search guild name or prefix"
                         placeholder="SEARCH GUILD NAME OR PREFIX..."
                         value={search}
                         onChange={(e) => {
@@ -100,12 +101,14 @@ export default function GuildListClient({ guilds }: { guilds: Record<string, { u
                     </span>
 
                     <span className="guild-result-count">
-                        {filteredGuilds.length}
+                        {guilds ? formatNumber(filteredGuilds.length) : '...'}
                     </span>
 
                 </div>
 
-                {filteredGuilds.length === 0 ? (
+                {failed ? (
+                    <ListError onRetry={retry} />
+                ) : filteredGuilds.length === 0 ? (
 
                     <div className="guild-empty">
                         No guilds found matching your criteria
@@ -113,15 +116,16 @@ export default function GuildListClient({ guilds }: { guilds: Record<string, { u
 
                 ) : (
 
-                    <>
+                    <Skeleton active={!guilds}>
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
 
-                            {paginatedGuilds.map((guild) => (
+                            {paginatedGuilds.map(([name, prefix]) => (
 
                                 <Link
-                                    key={guild.uuid}
-                                    href={`/guilds/${encodeURIComponent(guild.name)}`}
+                                    key={name}
+                                    href={`/guilds/${encodeURIComponent(name)}`}
+                                    prefetch={false}
                                     className="guild-card"
                                 >
 
@@ -129,18 +133,18 @@ export default function GuildListClient({ guilds }: { guilds: Record<string, { u
 
                                         <div className="icon">
 
-                                            <Hash />
+                                            <Shield />
 
                                         </div>
 
                                         <div>
 
                                             <h3 className="title">
-                                                {guild.name}
+                                                {name}
                                             </h3>
 
                                             <span className="prefix">
-                                                {guild.prefix}
+                                                {prefix}
                                             </span>
 
                                         </div>
@@ -151,43 +155,13 @@ export default function GuildListClient({ guilds }: { guilds: Record<string, { u
 
                                 </Link>
 
-                            ) as any)}
+                            ))}
 
                         </div>
 
-                        {totalPages > 1 && (
+                        <Pagination page={currentPage} totalPages={totalPages} onChange={setCurrentPage} />
 
-                            <div className="flex items-center justify-center gap-2">
-
-                                <button
-                                    disabled={currentPage === 1}
-                                    onClick={() => setCurrentPage(p => p - 1)}
-                                    className="guild-pagination-btn"
-                                >
-
-                                    <ChevronLeft />
-
-                                </button>
-
-                                <div className="guild-pagination-info">
-                                    Page {currentPage} <span>/</span> {totalPages}
-                                </div>
-
-                                <button
-                                    disabled={currentPage === totalPages}
-                                    onClick={() => setCurrentPage(p => p + 1)}
-                                    className="guild-pagination-btn"
-                                >
-
-                                    <ChevronRight />
-
-                                </button>
-
-                            </div>
-
-                        )}
-
-                    </>
+                    </Skeleton>
 
                 )}
 

@@ -1,8 +1,6 @@
-"use client";
-
-import { useState, useEffect } from 'react';
 import { ClassService } from '@/api/classService';
 import { NewsService } from '@/api/newsService';
+import { HOUR } from '@/api/wynnClient';
 import Link from 'next/link';
 import SearchPlayer from '@/components/SearchPlayer';
 import {
@@ -15,51 +13,37 @@ import {
     Shell
 } from 'lucide-react';
 import { CLASS_CONFIG } from '@/lib/constants';
+import { formatDate } from '@/lib/format';
 
-export default function Home() {
-    const [classData, setClassData] = useState<any>(null);
-    const [newsData, setNewsData] = useState<any[] | null>(null);
-    const [loading, setLoading] = useState(true);
+export default async function Home() {
 
-    useEffect(() => {
-        async function fetchData() {
-            try {
-                const [classes, news] = await Promise.allSettled([
-                    ClassService.getAll(),
-                    NewsService.getLatest(),
-                ]);
-
-                if (classes.status === 'fulfilled') setClassData(classes.value);
-                if (news.status === 'fulfilled') setNewsData(news.value as any[]);
-            } catch (error) {
-                console.error("Fetch error:", error);
-            } finally {
-                setLoading(false);
-            }
-        }
-        fetchData();
-    }, []);
+    // Refreshed four times a day at most, so the page costs almost no ISR writes.
+    const [classData, newsData] = await Promise.all([
+        ClassService.getAll(),
+        NewsService.getLatest(6 * HOUR),
+    ]);
 
     return (
         <div className="global-container">
 
             <header className="global-header">
 
-                <div className="inline-block border-4 border-black bg-amber-400 px-6 py-2 shadow-retro-lg -rotate-1 text-xl font-black uppercase tracking-[0.3em]">
+                <div className="inline-block frame bg-amber-400 px-6 py-2 -rotate-1 text-xl font-black uppercase tracking-[0.3em]">
                     Wynncraft v3
                 </div>
 
             </header>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-12 text-black">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 text-black">
 
-                <div className="md:col-span-8 space-y-16">
+                <div className="lg:col-span-8 min-w-0 lg:space-y-16">
 
                     <SearchPlayer />
 
-                    <section className="space-y-8">
+                    {/* Hidden where the page is one column: it pushed the classes far down, and the menu links to /news. */}
+                    <section className="hidden lg:block space-y-8">
 
-                        <div className="flex items-center border-b-4 border-black pb-4">
+                        <div className="flex items-center border-b-3 border-black pb-3">
 
                             <h2 className="text-5xl font-jersey text-black uppercase flex items-center gap-4">
 
@@ -72,25 +56,19 @@ export default function Home() {
 
                         <div className="space-y-6">
 
-                            {loading ? (
-
-                                [1, 2, 3].map(i => <div key={i} className="h-32 border-4 border-black bg-black/10 animate-pulse" />)
-
-                            ) : (
-
-                                newsData && newsData.slice(0, 3).map((newsItem: any, idx: number) => (
+                            {newsData.slice(0, 3).map((newsItem, idx) => (
 
                                     <Link
                                         key={idx}
                                         href={newsItem.forumThread}
                                         target="_blank"
-                                        className="group block border-4 border-black bg-white p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all"
+                                        className="group block frame frame-press bg-white p-6"
                                     >
 
                                         <div className="flex justify-between items-start mb-4">
 
-                                            <span className="bg-black text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest">
-                                                {newsItem.date}
+                                            <span className="bg-black text-white px-3 py-1 text-xs font-black uppercase tracking-widest">
+                                                {formatDate(newsItem.date)}
                                             </span>
 
                                             <ExternalLink className="w-5 h-5 text-black/20 group-hover:text-black transition-colors" />
@@ -101,7 +79,7 @@ export default function Home() {
                                             {newsItem.title}
                                         </h3>
 
-                                        <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-black/40 group-hover:text-black transition-colors">
+                                        <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-black/50 group-hover:text-black transition-colors">
 
                                             Read News
 
@@ -111,9 +89,7 @@ export default function Home() {
 
                                     </Link>
 
-                                ))
-
-                            )}
+                                ))}
 
                         </div>
 
@@ -121,11 +97,11 @@ export default function Home() {
 
                 </div>
 
-                <div className="md:col-span-4 space-y-12">
+                <div className="lg:col-span-4 min-w-0 space-y-12">
 
                     <section className="space-y-8">
 
-                        <div className="flex items-center gap-4 border-b-4 border-black pb-4">
+                        <div className="flex items-center gap-4 border-b-3 border-black pb-3">
 
                             <Shell className="w-8 h-8" />
 
@@ -137,18 +113,12 @@ export default function Home() {
 
                         <div className="grid grid-cols-1 gap-4">
 
-                            {loading ? (
-
-                                [1, 2, 3, 4, 5].map(i => <div key={i} className="h-16 border-2 border-black bg-slate-50 animate-pulse" />)
-
-                            ) : (
-
-                                classData && Object.entries(classData).map(([key, info]: [string, any]) => (
+                            {Object.entries(classData).map(([key, info]) => (
 
                                     <Link
                                         key={key}
                                         href={`/classes/${key}`}
-                                        className="group border-2 border-black bg-white p-5 hover:bg-black transition-all"
+                                        className="group frame frame-press bg-white p-4 hover:bg-black"
                                     >
 
                                         <div className="flex items-center justify-between gap-2">
@@ -174,7 +144,7 @@ export default function Home() {
 
                                             </div>
 
-                                            <div className="w-10 h-10 border-2 border-black group-hover:border-white bg-slate-50 group-hover:bg-white/10 flex items-center justify-center transition-all">
+                                            <div className="w-10 h-10 border-2 border-black group-hover:border-white bg-black/5 group-hover:bg-white/10 flex items-center justify-center transition-all">
 
                                                 {(() => {
 
@@ -191,15 +161,13 @@ export default function Home() {
 
                                     </Link>
 
-                                ))
-
-                            )}
+                                ))}
 
                         </div>
 
                     </section>
 
-                    <div className="border-4 border-black bg-black p-8 text-white space-y-6 shadow-[12px_12px_0px_0px_rgba(245,158,11,1)]">
+                    <div className="border-3 border-black bg-black p-8 text-white space-y-6 shadow-[5px_5px_0px_0px_var(--color-amber-500)]">
 
                         <Flame className="w-12 h-12 text-amber-500" />
 

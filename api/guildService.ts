@@ -1,5 +1,11 @@
 import { wynnFetch } from './wynnClient';
 
+interface TerritoryInfo {
+    guild?: { name: string; prefix: string };
+    acquired: string;
+    location: { start: [number, number] };
+}
+
 export const GuildService = {
     getGuild: (name: string, identifier?: string) => {
         const query = identifier ? `?identifier=${identifier}` : '';
@@ -8,7 +14,7 @@ export const GuildService = {
 
     getGuildByPrefix: (prefix: string, identifier?: string) => {
         const query = identifier ? `?identifier=${identifier}` : '';
-        return wynnFetch(`/guild/prefix/${encodeURIComponent(prefix)}${query}`);
+        return wynnFetch<{ name: string }>(`/guild/prefix/${encodeURIComponent(prefix)}${query}`);
     },
 
     getGuildList: () => {
@@ -16,6 +22,6 @@ export const GuildService = {
     },
 
     getTerritoryList: () => {
-        return wynnFetch('/guild/list/territory');
+        return wynnFetch<Record<string, TerritoryInfo>>('/guild/list/territory');
     },
 };

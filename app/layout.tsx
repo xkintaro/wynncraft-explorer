@@ -1,5 +1,7 @@
 import React from "react";
 
+import type { Metadata } from "next";
+
 import { Jersey_10, Inter } from "next/font/google";
 
 import "./globals.css";
@@ -17,8 +19,8 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "Wynncraft Explorer",
+export const metadata: Metadata = {
+  title: { default: "Wynncraft Explorer", template: "%s | Wynncraft Explorer" },
   description: "A professional and high-aesthetic data portal for Wynncraft.",
 };
 
@@ -31,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <SideBar />
 
-        <main className="flex-1 overflow-y-auto">
+        <main className="flex-1 overflow-y-auto scrollbar-gutter-stable">
 
           {children}
 
